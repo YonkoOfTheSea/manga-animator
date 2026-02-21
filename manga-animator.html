@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANGA ANIMATOR PRO</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@300;400;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f2ede3;
+    --scream: #e63329;
+    --flash: #f5c518;
+    --neon: #00ffcc;
+    --panel-border: 4px solid var(--ink);
+    --shadow: 6px 6px 0px var(--ink);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    font-family: 'Oswald', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    background-image: radial-gradient(circle, rgba(10,10,10,0.08) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 6px 6px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px 80px; position: relative; z-index: 1; }
+
+  header { padding: 28px 0 20px; text-align: center; position: relative; }
+
+  .speed-bg {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 600px; height: 220px; pointer-events: none; opacity: 0.08; z-index: 0;
+  }
+
+  h1 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(56px, 9vw, 110px);
+    letter-spacing: 5px; line-height: 1;
+    text-shadow: 5px 5px 0 var(--scream), 10px 10px 0 var(--flash);
+    position: relative; z-index: 2;
+  }
+
+  .subtitle {
+    font-family: 'Space Mono', monospace; font-size: 12px;
+    letter-spacing: 5px; background: var(--ink); color: var(--paper);
+    padding: 5px 20px; display: inline-block; margin-top: 8px;
+  }
+
+  .upload-section { margin: 36px 0 28px; }
+
+  .upload-zone {
+    border: 4px dashed var(--ink); background: rgba(255,255,255,0.5);
+    padding: 52px 40px; text-align: center; cursor: pointer;
+    transition: all 0.12s; position: relative; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .upload-zone:hover, .upload-zone.drag-over {
+    background: var(--flash); border-style: solid;
+    transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--ink);
+  }
+  .upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-zone h2 { font-family: 'Bangers', cursive; font-size: 34px; letter-spacing: 3px; margin-bottom: 6px; }
+  .upload-zone p { font-family: 'Space Mono', monospace; font-size: 12px; opacity: 0.6; letter-spacing: 1px; }
+
+  /* SETTINGS */
+  .settings-wrap { display: none; margin: 0 0 32px; border: var(--panel-border); background: white; box-shadow: var(--shadow); }
+  .settings-header { background: var(--ink); color: var(--paper); padding: 12px 20px; font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 4px; }
+  .settings-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media(max-width:700px){ .settings-body { grid-template-columns: 1fr; } }
+
+  .setting-group h3 {
+    font-family: 'Bangers', cursive; font-size: 18px; letter-spacing: 3px;
+    margin-bottom: 12px; border-bottom: 3px solid var(--ink); padding-bottom: 6px;
+  }
+
+  .style-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media(max-width:900px){ .style-grid { grid-template-columns: repeat(2,1fr); } }
+
+  .style-btn {
+    border: 3px solid var(--ink); background: var(--paper); cursor: pointer;
+    padding: 10px 6px; text-align: center; transition: all 0.1s;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .style-btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+  .style-btn.selected { background: var(--ink); color: var(--flash); }
+  .style-btn .style-icon { font-size: 24px; margin-bottom: 4px; }
+  .style-btn .style-name { font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 2px; display: block; }
+  .style-btn .style-desc { font-family: 'Space Mono', monospace; font-size: 9px; opacity: 0.6; display: block; margin-top: 2px; }
+  .style-btn.selected .style-desc { opacity: 0.8; color: rgba(245,197,24,0.8); }
+
+  .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media(max-width:900px){ .color-grid { grid-template-columns: repeat(3,1fr); } }
+
+  .color-btn {
+    border: 3px solid var(--ink); cursor: pointer; padding: 8px 4px;
+    text-align: center; transition: all 0.1s; box-shadow: 3px 3px 0 var(--ink);
+    background: white;
+  }
+  .color-btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+  .color-btn.selected { outline: 4px solid var(--scream); outline-offset: 1px; }
+  .color-swatch { width: 100%; height: 28px; margin-bottom: 5px; border: 2px solid rgba(0,0,0,0.15); }
+  .color-name { font-family: 'Bangers', cursive; font-size: 11px; letter-spacing: 1px; }
+
+  /* PANELS */
+  .panels-section { margin-top: 28px; display: none; }
+  .section-label { font-family: 'Bangers', cursive; font-size: 26px; letter-spacing: 3px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 3px; background: var(--ink); }
+  .panels-hint { font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(0,0,0,0.35); text-align: right; margin-bottom: 8px; letter-spacing: 1px; }
+  .panels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .panel-card { border: var(--panel-border); background: white; box-shadow: var(--shadow); position: relative; overflow: hidden; transition: transform 0.12s, box-shadow 0.12s; }
+  .panel-card:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--ink); }
+  .panel-preview { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; border-bottom: var(--panel-border); }
+  .panel-info { padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+  .panel-name { font-size: 11px; font-family: 'Space Mono', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+  .panel-status { font-size: 9px; font-family: 'Space Mono', monospace; padding: 3px 7px; border: 2px solid var(--ink); white-space: nowrap; font-weight: bold; letter-spacing: 1px; }
+  .status-ready { background: var(--flash); }
+  .status-analyzing { background: #b3e5fc; animation: pulse 1s infinite; }
+  .status-done { background: #c8e6c9; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .remove-btn { background: var(--scream); border: 2px solid var(--ink); color: white; width: 26px; height: 26px; cursor: pointer; font-size: 13px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.1s; }
+  .remove-btn:hover { transform: scale(1.15); }
+
+  /* CTA */
+  .cta-wrap { margin: 28px 0; text-align: center; display: none; }
+  .animate-btn { font-family: 'Bangers', cursive; font-size: 40px; letter-spacing: 5px; background: var(--scream); color: white; border: 4px solid var(--ink); padding: 14px 60px; cursor: pointer; box-shadow: var(--shadow); transition: all 0.1s; -webkit-text-stroke: 1px rgba(0,0,0,0.2); }
+  .animate-btn:hover:not(:disabled) { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--ink); background: #c0392b; }
+  .animate-btn:active:not(:disabled) { transform: translate(3px,3px); box-shadow: 3px 3px 0 var(--ink); }
+  .animate-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* PLAYER */
+  #player-section { display: none; margin-top: 36px; }
+  .player-wrap { border: var(--panel-border); background: #0a0a0a; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  #anim-canvas { display: block; width: 100%; max-height: 76vh; }
+  .scene-badge { position: absolute; top: 10px; right: 10px; z-index: 20; font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 2px; background: var(--flash); border: 2px solid var(--ink); padding: 3px 10px; box-shadow: 3px 3px 0 var(--ink); pointer-events: none; }
+  .style-badge-pl { position: absolute; top: 10px; left: 10px; z-index: 20; font-family: 'Bangers', cursive; font-size: 12px; letter-spacing: 2px; background: var(--scream); color: white; border: 2px solid var(--ink); padding: 3px 10px; box-shadow: 3px 3px 0 var(--ink); pointer-events: none; }
+
+  .live-controls { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; background: #111; border-top: 2px solid rgba(255,255,255,0.06); align-items: center; }
+  .live-controls span { font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 1px; margin-right: 4px; }
+  .live-btn { font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 1px; border: 2px solid rgba(255,255,255,0.18); background: transparent; color: rgba(255,255,255,0.6); padding: 4px 10px; cursor: pointer; transition: all 0.1s; }
+  .live-btn:hover { border-color: var(--flash); color: var(--flash); }
+  .live-btn.live-active { background: var(--flash); color: var(--ink); border-color: var(--flash); font-weight: bold; }
+
+  .player-controls { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--ink); border-top: 3px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+  .ctrl-btn { font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 2px; background: var(--paper); color: var(--ink); border: 3px solid var(--paper); padding: 7px 16px; cursor: pointer; transition: all 0.1s; flex-shrink: 0; }
+  .ctrl-btn:hover { background: var(--flash); border-color: var(--flash); }
+  .ctrl-btn.active { background: var(--scream); border-color: var(--scream); color: white; }
+  .timeline { flex: 1; min-width: 100px; display: flex; align-items: center; gap: 8px; }
+  .timeline input[type=range] { flex: 1; accent-color: var(--flash); }
+  .frame-counter { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--paper); white-space: nowrap; min-width: 50px; text-align: right; }
+  .mini-ctrl { display: flex; align-items: center; gap: 6px; }
+  .mini-ctrl label { font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.45); letter-spacing: 1px; }
+  .mini-ctrl select { background: #1a1a1a; color: var(--flash); border: 2px solid rgba(255,255,255,0.12); font-family: 'Space Mono', monospace; font-size: 11px; padding: 4px 6px; cursor: pointer; }
+
+  /* LOADING */
+  #loading-overlay { display: none; position: fixed; inset: 0; background: rgba(10,10,10,0.88); z-index: 200; align-items: center; justify-content: center; flex-direction: column; gap: 18px; }
+  #loading-overlay.show { display: flex; }
+  .loading-text { font-family: 'Bangers', cursive; font-size: 52px; color: var(--flash); letter-spacing: 6px; animation: loadRock 0.45s infinite alternate; }
+  @keyframes loadRock { from{transform:skewX(-5deg) scale(1)} to{transform:skewX(5deg) scale(1.05)} }
+  .loading-sub { font-family: 'Space Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 2px; text-align: center; max-width: 340px; }
+  .progress-wrap { width: 320px; height: 10px; border: 2px solid var(--flash); overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--flash); width: 0%; transition: width 0.3s; }
+
+  @media(max-width:600px){ .animate-btn{font-size:26px;padding:12px 28px;} h1{font-size:52px;} .style-grid,.color-grid{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+
+<div id="loading-overlay">
+  <div class="loading-text">ANIMATING...</div>
+  <div class="loading-sub" id="loading-sub">Sending to AI...</div>
+  <div class="progress-wrap"><div class="progress-fill" id="prog-fill"></div></div>
+</div>
+
+<div class="container">
+  <header>
+    <svg class="speed-bg" viewBox="0 0 600 220"><g stroke="#000" stroke-width="1.5">
+      <line x1="300" y1="110" x2="0" y2="0"/><line x1="300" y1="110" x2="60" y2="0"/>
+      <line x1="300" y1="110" x2="120" y2="0"/><line x1="300" y1="110" x2="180" y2="0"/>
+      <line x1="300" y1="110" x2="240" y2="0"/><line x1="300" y1="110" x2="300" y2="0"/>
+      <line x1="300" y1="110" x2="360" y2="0"/><line x1="300" y1="110" x2="420" y2="0"/>
+      <line x1="300" y1="110" x2="480" y2="0"/><line x1="300" y1="110" x2="540" y2="0"/>
+      <line x1="300" y1="110" x2="600" y2="0"/><line x1="300" y1="110" x2="0" y2="220"/>
+      <line x1="300" y1="110" x2="150" y2="220"/><line x1="300" y1="110" x2="300" y2="220"/>
+      <line x1="300" y1="110" x2="450" y2="220"/><line x1="300" y1="110" x2="600" y2="220"/>
+    </g></svg>
+    <h1>MANGA<br>ANIMATOR</h1>
+    <div class="subtitle">AI · COLOR STUDIO · MULTI-STYLE ENGINE</div>
+  </header>
+
+  <div class="upload-section">
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" id="file-input" accept="image/*" multiple>
+      <div style="font-size:60px;margin-bottom:12px;">🗂️</div>
+      <h2>DROP PANELS HERE</h2>
+      <p>PNG / JPG / WEBP — upload multiple for a full sequence</p>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="settings-wrap" id="settings-wrap">
+    <div class="settings-header">⚙️ ANIMATION SETTINGS</div>
+    <div class="settings-body">
+
+      <div class="setting-group">
+        <h3>🎬 ANIMATION STYLE</h3>
+        <div class="style-grid" id="style-grid">
+          <button class="style-btn selected" data-style="ai_auto">
+            <div class="style-icon">🤖</div>
+            <span class="style-name">AI AUTO</span>
+            <span class="style-desc">AI picks best style</span>
+          </button>
+          <button class="style-btn" data-style="cinematic">
+            <div class="style-icon">🎥</div>
+            <span class="style-name">CINEMATIC</span>
+            <span class="style-desc">Ken Burns + pan</span>
+          </button>
+          <button class="style-btn" data-style="action_burst">
+            <div class="style-icon">💥</div>
+            <span class="style-name">ACTION BURST</span>
+            <span class="style-desc">Shake + speed lines</span>
+          </button>
+          <button class="style-btn" data-style="dreamy">
+            <div class="style-icon">🌸</div>
+            <span class="style-name">DREAMY FLOAT</span>
+            <span class="style-desc">Soft drift + bloom</span>
+          </button>
+          <button class="style-btn" data-style="glitch">
+            <div class="style-icon">👾</div>
+            <span class="style-name">GLITCH / CYBER</span>
+            <span class="style-desc">RGB split + distort</span>
+          </button>
+          <button class="style-btn" data-style="vhs_retro">
+            <div class="style-icon">📼</div>
+            <span class="style-name">VHS RETRO</span>
+            <span class="style-desc">Scanlines + noise</span>
+          </button>
+          <button class="style-btn" data-style="horror_creep">
+            <div class="style-icon">👁️</div>
+            <span class="style-name">HORROR CREEP</span>
+            <span class="style-desc">Slow zoom + dread</span>
+          </button>
+          <button class="style-btn" data-style="comic_pop">
+            <div class="style-icon">💬</div>
+            <span class="style-name">COMIC POP</span>
+            <span class="style-desc">Bounce + halftone</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>🎨 COLOR GRADE</h3>
+        <div class="color-grid" id="color-grid">
+          <button class="color-btn selected" data-color="original">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#eee 50%,#333 50%)"></div>
+            <div class="color-name">ORIGINAL</div>
+          </button>
+          <button class="color-btn" data-color="noir">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#fff 50%,#000 50%)"></div>
+            <div class="color-name">NOIR B&amp;W</div>
+          </button>
+          <button class="color-btn" data-color="sepia_gold">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#f5d77c,#8b6914)"></div>
+            <div class="color-name">SEPIA GOLD</div>
+          </button>
+          <button class="color-btn" data-color="midnight">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#1a1a4e,#4444cc)"></div>
+            <div class="color-name">MIDNIGHT BLUE</div>
+          </button>
+          <button class="color-btn" data-color="sakura">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#ffb7c5,#c2185b)"></div>
+            <div class="color-name">SAKURA PINK</div>
+          </button>
+          <button class="color-btn" data-color="forest">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#a8d5a2,#1b5e20)"></div>
+            <div class="color-name">FOREST JADE</div>
+          </button>
+          <button class="color-btn" data-color="cyberpunk">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#00ffcc,#ff00aa)"></div>
+            <div class="color-name">CYBERPUNK</div>
+          </button>
+          <button class="color-btn" data-color="blood_red">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#ff4444,#1a0000)"></div>
+            <div class="color-name">BLOOD RED</div>
+          </button>
+          <button class="color-btn" data-color="golden_hour">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#ffe066,#ff6600)"></div>
+            <div class="color-name">GOLDEN HOUR</div>
+          </button>
+          <button class="color-btn" data-color="ice_cold">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#d0f0ff,#0077cc)"></div>
+            <div class="color-name">ICE COLD</div>
+          </button>
+          <button class="color-btn" data-color="purple_haze">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#e8d5f5,#6a0dad)"></div>
+            <div class="color-name">PURPLE HAZE</div>
+          </button>
+          <button class="color-btn" data-color="ai_color">
+            <div class="color-swatch" style="background:conic-gradient(red,yellow,green,cyan,blue,magenta,red)"></div>
+            <div class="color-name">✨ AI PICKS</div>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Panels -->
+  <div class="panels-section" id="panels-section">
+    <div class="section-label">YOUR PANELS</div>
+    <div class="panels-hint">DRAG TO REORDER · CLICK ✕ TO REMOVE</div>
+    <div class="panels-grid" id="panels-grid"></div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap" id="cta-wrap">
+    <button class="animate-btn" id="animate-btn">⚡ ANIMATE! ⚡</button>
+  </div>
+
+  <!-- Player -->
+  <div id="player-section">
+    <div class="section-label">ANIMATION OUTPUT</div>
+    <div class="player-wrap">
+      <span class="scene-badge" id="scene-badge">SCENE 1</span>
+      <span class="style-badge-pl" id="style-badge-pl">CINEMATIC</span>
+      <canvas id="anim-canvas"></canvas>
+      <div class="live-controls">
+        <span>LIVE GRADE:</span>
+        <button class="live-btn live-active" data-live="original">ORIGINAL</button>
+        <button class="live-btn" data-live="noir">B&amp;W</button>
+        <button class="live-btn" data-live="sepia_gold">SEPIA</button>
+        <button class="live-btn" data-live="midnight">MIDNIGHT</button>
+        <button class="live-btn" data-live="sakura">SAKURA</button>
+        <button class="live-btn" data-live="cyberpunk">CYBER</button>
+        <button class="live-btn" data-live="blood_red">RED</button>
+        <button class="live-btn" data-live="golden_hour">GOLD</button>
+        <button class="live-btn" data-live="purple_haze">PURPLE</button>
+        <button class="live-btn" data-live="ice_cold">ICE</button>
+      </div>
+      <div class="player-controls">
+        <button class="ctrl-btn" id="btn-prev">◀ PREV</button>
+        <button class="ctrl-btn active" id="btn-play">⏸ PAUSE</button>
+        <button class="ctrl-btn" id="btn-next">NEXT ▶</button>
+        <div class="timeline">
+          <input type="range" id="timeline-slider" min="0" max="100" value="0">
+        </div>
+        <div class="frame-counter" id="frame-counter">1 / 1</div>
+        <div class="mini-ctrl">
+          <label>SPEED</label>
+          <select id="speed-select">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const S = {
+  panels: [], animData: [],
+  selectedStyle: 'ai_auto', selectedColor: 'original', liveColor: 'original',
+  currentPanel: 0, elapsedMs: 0, isPlaying: false,
+  rafId: null, lastTs: null, speed: 1, particles: []
+};
+
+const $ = id => document.getElementById(id);
+const uploadZone = $('upload-zone'), fileInput = $('file-input');
+const settingsWrap = $('settings-wrap'), panelsSection = $('panels-section');
+const panelsGrid = $('panels-grid'), ctaWrap = $('cta-wrap'), animateBtn = $('animate-btn');
+const playerSection = $('player-section'), canvas = $('anim-canvas'), ctx = canvas.getContext('2d');
+const loadingEl = $('loading-overlay'), loadingSub = $('loading-sub'), progFill = $('prog-fill');
+const sceneBadge = $('scene-badge'), styleBadgePl = $('style-badge-pl');
+const btnPlay = $('btn-play'), btnPrev = $('btn-prev'), btnNext = $('btn-next');
+const slider = $('timeline-slider'), frameCounter = $('frame-counter'), speedSelect = $('speed-select');
+
+// ── Style & Color pickers ──────────────────────────────────
+$('style-grid').addEventListener('click', e => {
+  const b = e.target.closest('.style-btn'); if (!b) return;
+  document.querySelectorAll('.style-btn').forEach(x => x.classList.remove('selected'));
+  b.classList.add('selected'); S.selectedStyle = b.dataset.style;
+});
+$('color-grid').addEventListener('click', e => {
+  const b = e.target.closest('.color-btn'); if (!b) return;
+  document.querySelectorAll('.color-btn').forEach(x => x.classList.remove('selected'));
+  b.classList.add('selected'); S.selectedColor = b.dataset.color;
+});
+document.querySelectorAll('.live-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.live-btn').forEach(x => x.classList.remove('live-active'));
+  b.classList.add('live-active'); S.liveColor = b.dataset.live;
+}));
+
+// ── Upload ─────────────────────────────────────────────────
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => { e.preventDefault(); uploadZone.classList.remove('drag-over'); handleFiles(e.dataTransfer.files); });
+fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+
+function handleFiles(files) {
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) continue;
+    const id = Date.now() + Math.random();
+    const r = new FileReader();
+    r.onload = e => { S.panels.push({id, file: f, dataUrl: e.target.result, name: f.name}); renderPanels(); };
+    r.readAsDataURL(f);
+  }
+}
+
+function renderPanels() {
+  const has = S.panels.length > 0;
+  [settingsWrap, panelsSection, ctaWrap].forEach(el => el.style.display = has ? 'block' : 'none');
+  if (!has) { panelsGrid.innerHTML = ''; return; }
+  panelsGrid.innerHTML = '';
+  S.panels.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'panel-card'; card.dataset.id = p.id; card.draggable = true;
+    card.innerHTML = `<img class="panel-preview" src="${p.dataUrl}"><div class="panel-info"><span class="panel-name">${p.name}</span><span class="panel-status status-ready" id="st-${p.id}">READY</span><button class="remove-btn" data-id="${p.id}">✕</button></div>`;
+    panelsGrid.appendChild(card);
+  });
+  panelsGrid.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', () => { S.panels = S.panels.filter(p => p.id != b.dataset.id); renderPanels(); }));
+  setupDrag();
+}
+
+function setupDrag() {
+  let src = null;
+  panelsGrid.querySelectorAll('.panel-card').forEach(c => {
+    c.addEventListener('dragstart', function(){ src=this; this.style.opacity='.35'; });
+    c.addEventListener('dragend', function(){ this.style.opacity='1'; });
+    c.addEventListener('dragover', e => e.preventDefault());
+    c.addEventListener('drop', function(e){ e.preventDefault(); if(src===this) return;
+      const si=S.panels.findIndex(p=>p.id==src.dataset.id), di=S.panels.findIndex(p=>p.id==this.dataset.id);
+      [S.panels[si],S.panels[di]]=[S.panels[di],S.panels[si]]; renderPanels(); });
+  });
+}
+
+function setStatus(id, txt, cls) { const el = $(`st-${id}`); if(el){el.textContent=txt; el.className=`panel-status ${cls}`;} }
+
+// ── Animate ────────────────────────────────────────────────
+animateBtn.addEventListener('click', async () => {
+  if (!S.panels.length) return;
+  animateBtn.disabled = true; loadingEl.classList.add('show'); progFill.style.width = '0%'; S.animData = [];
+  try {
+    for (let i = 0; i < S.panels.length; i++) {
+      const p = S.panels[i];
+      loadingSub.textContent = `Panel ${i+1}/${S.panels.length}: ${p.name}`;
+      setStatus(p.id, 'ANALYZING', 'status-analyzing');
+      S.animData.push(await analyzePanel(p));
+      setStatus(p.id, 'DONE ✓', 'status-done');
+      progFill.style.width = `${((i+1)/S.panels.length)*100}%`;
+    }
+    loadingEl.classList.remove('show'); initPlayer();
+  } catch(err) { loadingEl.classList.remove('show'); alert('Error: ' + err.message); }
+  finally { animateBtn.disabled = false; }
+});
+
+// ── AI Analysis ────────────────────────────────────────────
+const STYLE_GUIDE = {
+  ai_auto:      'Analyze the panel and choose the best animation style automatically based on the scene content and mood.',
+  cinematic:    'CINEMATIC style: slow Ken Burns zoom, gentle panning to focal point, subtle depth of field feel. Think film trailer.',
+  action_burst: 'ACTION BURST style: explosive fast zoom-in (1.5x), camera shake on entry, speed lines, impact flash at start. High energy shonen battle feel.',
+  dreamy:       'DREAMY FLOAT style: slow gentle drift, soft pulse zoom (1.0 to 1.15), slight glow. Think romantic memory flashback.',
+  glitch:       'GLITCH/CYBER style: RGB split moments (fx: rgb_split), glitch bands (fx: glitch_band), stuttering zoom offsets. Cyberpunk feel.',
+  vhs_retro:    'VHS RETRO style: slightly unstable scan line reveal (fx: scan_in), occasional glitch band, warm slight oversaturation. 80s anime OVA feel.',
+  horror_creep: 'HORROR CREEP style: extremely slow creeping zoom (0.9 to 1.25 over full duration), brightness dims to 0.5, subtle rotation builds dread.',
+  comic_pop:    'COMIC POP style: bouncy scale pop-in from 0.4x to 1.25x then settle, halftone reveal on entry (fx: halftone_pop), bright flash. Classic comic feel.',
+};
+
+async function analyzePanel(panel) {
+  const b64 = panel.dataUrl.split(',')[1], mt = panel.file.type || 'image/png';
+  const colorNote = S.selectedColor === 'ai_color'
+    ? 'Suggest a colorShift based on the mood.'
+    : S.selectedColor !== 'original'
+    ? `colorShift will be overridden to "${S.selectedColor}" by user selection.`
+    : 'colorShift: "none" (user wants original colors)';
+
+  const prompt = `You are a manga animation director. ${STYLE_GUIDE[S.selectedStyle]||STYLE_GUIDE.ai_auto}
+${colorNote}
+
+Analyze this manga panel and return ONLY valid JSON (no markdown fences):
+{
+  "label": "SCENE LABEL CAPS",
+  "styleName": "Style Display Name",
+  "mood": "action|dramatic|calm|tense|comedic|horror|dreamy|glitch",
+  "duration": <ms 2000-5500>,
+  "keyframes": [
+    {"t":0.0,"zoom":1.0,"x":0,"y":0,"rotation":0,"alpha":1,"brightness":1,"fx":""}
+  ],
+  "colorShift": "none|sepia|cold|warm|invert|cyberpunk|sakura|noir",
+  "vignette": true,
+  "scanlines": false,
+  "glitchIntensity": 0,
+  "particleBurst": false,
+  "halftoneOverlay": false
+}
+
+t=0..1, zoom=0.85..1.8, x/y=-200..200px, rotation degrees, alpha=0..1, brightness=0.3..2.0
+fx options: ""|"shake"|"speed_lines"|"impact_flash"|"glitch_band"|"scan_in"|"halftone_pop"|"rgb_split"|"particle_burst"
+glitchIntensity: 0-10 (use 5+ for glitch style)
+Provide 5-8 keyframes for cinematic dynamic animation.`;
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514', max_tokens: 1200,
+      messages: [{role:'user', content:[
+        {type:'image', source:{type:'base64', media_type:mt, data:b64}},
+        {type:'text', text:prompt}
+      ]}]
+    })
+  });
+
+  if (!res.ok) throw new Error(`API ${res.status}`);
+  const data = await res.json();
+  const raw = data.content.map(c=>c.text||'').join('');
+  let spec;
+  try { spec = JSON.parse(raw.replace(/```json|```/g,'').trim()); }
+  catch { spec = fallback(S.selectedStyle); }
+
+  if (S.selectedColor !== 'original' && S.selectedColor !== 'ai_color') spec.colorShift = S.selectedColor;
+  if (S.selectedStyle === 'glitch') spec.glitchIntensity = Math.max(spec.glitchIntensity||0, 5);
+  if (S.selectedStyle === 'vhs_retro') spec.scanlines = true;
+  if (S.selectedStyle === 'comic_pop') spec.halftoneOverlay = true;
+  if (S.selectedStyle === 'horror_creep') { spec.vignette = true; }
+
+  spec.panelId = panel.id; spec.dataUrl = panel.dataUrl;
+  spec.styleName = spec.styleName || S.selectedStyle.replace(/_/g,' ').toUpperCase();
+  return spec;
+}
+
+function fallback(style) {
+  const P = {
+    cinematic:    {label:'WIDE SHOT',styleName:'CINEMATIC',duration:4200,colorShift:'none',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.2,x:0,y:0,rotation:0,alpha:0,brightness:1,fx:'scan_in'},{t:0.15,zoom:1.15,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:0.5,zoom:1.08,x:-30,y:-10,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+    action_burst: {label:'BATTLE!',styleName:'ACTION BURST',duration:2500,colorShift:'none',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:true,halftoneOverlay:false, keyframes:[{t:0,zoom:1.5,x:0,y:0,rotation:0,alpha:0,brightness:2,fx:'impact_flash'},{t:0.08,zoom:1.3,x:0,y:0,rotation:0,alpha:1,brightness:1.2,fx:'shake'},{t:0.2,zoom:1.2,x:-15,y:0,rotation:0,alpha:1,brightness:1,fx:'speed_lines'},{t:0.55,zoom:1.1,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+    dreamy:       {label:'MEMORY',styleName:'DREAMY FLOAT',duration:5000,colorShift:'sakura',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.0,x:0,y:0,rotation:0,alpha:0,brightness:1.3,fx:''},{t:0.2,zoom:1.05,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:0.6,zoom:1.1,x:20,y:-10,rotation:0.5,alpha:1,brightness:1.1,fx:''},{t:1,zoom:1.15,x:0,y:0,rotation:0,alpha:0.9,brightness:1,fx:''}]},
+    glitch:       {label:'SYSTEM ERR',styleName:'GLITCH/CYBER',duration:3000,colorShift:'cyberpunk',vignette:false,scanlines:true,glitchIntensity:8,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.0,x:0,y:0,rotation:0,alpha:0,brightness:1.5,fx:'rgb_split'},{t:0.1,zoom:1.05,x:5,y:0,rotation:0,alpha:1,brightness:1,fx:'glitch_band'},{t:0.3,zoom:1.1,x:-5,y:0,rotation:0,alpha:1,brightness:1.2,fx:'glitch_band'},{t:0.7,zoom:1.05,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:'rgb_split'}]},
+    vhs_retro:    {label:'REWIND',styleName:'VHS RETRO',duration:3500,colorShift:'warm',vignette:true,scanlines:true,glitchIntensity:2,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.1,x:0,y:-20,rotation:0,alpha:0.6,brightness:1.3,fx:'scan_in'},{t:0.15,zoom:1.05,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:0.5,zoom:1.0,x:10,y:0,rotation:0.3,alpha:1,brightness:0.95,fx:'glitch_band'},{t:1,zoom:0.98,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+    horror_creep: {label:'DREAD',styleName:'HORROR CREEP',duration:6000,colorShift:'cold',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:0.9,x:0,y:0,rotation:0,alpha:0,brightness:0.6,fx:''},{t:0.1,zoom:0.95,x:0,y:0,rotation:0,alpha:1,brightness:0.7,fx:''},{t:0.5,zoom:1.05,x:-5,y:-5,rotation:0.3,alpha:1,brightness:0.65,fx:''},{t:0.85,zoom:1.15,x:-10,y:-10,rotation:0.5,alpha:1,brightness:0.55,fx:'shake'},{t:1,zoom:1.22,x:0,y:0,rotation:0,alpha:1,brightness:0.5,fx:''}]},
+    comic_pop:    {label:'POW!',styleName:'COMIC POP',duration:2800,colorShift:'none',vignette:false,scanlines:false,glitchIntensity:0,particleBurst:true,halftoneOverlay:true, keyframes:[{t:0,zoom:0.5,x:0,y:0,rotation:-5,alpha:0,brightness:2,fx:'impact_flash'},{t:0.12,zoom:1.25,x:0,y:0,rotation:3,alpha:1,brightness:1.3,fx:'halftone_pop'},{t:0.25,zoom:1.05,x:0,y:0,rotation:-1,alpha:1,brightness:1,fx:''},{t:0.6,zoom:1.0,x:5,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+    ai_auto:      {label:'SCENE',styleName:'AI AUTO',duration:3500,colorShift:'none',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.3,x:0,y:0,rotation:0,alpha:0,brightness:1.5,fx:'impact_flash'},{t:0.12,zoom:1.2,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:'speed_lines'},{t:0.4,zoom:1.1,x:-15,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:0.7,zoom:1.05,x:0,y:5,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+  };
+  return P[style] || P.ai_auto;
+}
+
+// ── Player ─────────────────────────────────────────────────
+const imgs = {};
+function initPlayer() {
+  playerSection.style.display = 'block';
+  playerSection.scrollIntoView({behavior:'smooth', block:'start'});
+  S.animData.forEach(a => { const i = new Image(); i.src = a.dataUrl; imgs[a.panelId] = i; });
+  S.currentPanel = 0; S.elapsedMs = 0; S.isPlaying = true; S.particles = [];
+  btnPlay.textContent = '⏸ PAUSE'; btnPlay.classList.add('active');
+  resizeCanvas(); startLoop();
+}
+function resizeCanvas() { canvas.width = canvas.parentElement.clientWidth; canvas.height = Math.round(canvas.width * 0.62); }
+window.addEventListener('resize', resizeCanvas);
+
+function startLoop() {
+  if (S.rafId) cancelAnimationFrame(S.rafId);
+  S.lastTs = null;
+  (function loop(ts) {
+    if (S.lastTs === null) S.lastTs = ts;
+    const delta = (ts - S.lastTs) * S.speed; S.lastTs = ts;
+    if (S.isPlaying) {
+      S.elapsedMs += delta;
+      const anim = S.animData[S.currentPanel];
+      if (anim && S.elapsedMs >= anim.duration) {
+        S.currentPanel = (S.currentPanel + 1) % S.animData.length;
+        S.elapsedMs = 0; S.particles = [];
+      }
+    }
+    drawFrame();
+    S.rafId = requestAnimationFrame(loop);
+  })(performance.now());
+}
+
+// ── Draw ───────────────────────────────────────────────────
+function drawFrame() {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#0a0a0a'; ctx.fillRect(0,0,W,H);
+  const anim = S.animData[S.currentPanel]; if (!anim) return;
+  const img = imgs[anim.panelId]; if (!img || !img.complete) return;
+  const t = Math.min(S.elapsedMs / anim.duration, 1);
+  const kf = interpKF(anim.keyframes, t);
+
+  sceneBadge.textContent = anim.label || 'SCENE';
+  styleBadgePl.textContent = anim.styleName || '';
+  slider.value = Math.round(t*100);
+  frameCounter.textContent = `${S.currentPanel+1} / ${S.animData.length}`;
+
+  const grade = S.liveColor !== 'original' ? S.liveColor : (anim.colorShift || 'none');
+  const filt = buildFilter(grade, kf.brightness);
+  const scl = Math.max(W/img.naturalWidth, H/img.naturalHeight);
+  const dw = img.naturalWidth*scl, dh = img.naturalHeight*scl;
+
+  let sx=0, sy=0;
+  if (kf.fx==='shake') { const in2=(anim.glitchIntensity||4)*2; sx=(Math.random()-.5)*in2; sy=(Math.random()-.5)*in2; }
+
+  const useRGB = kf.fx==='rgb_split' || kf.fx==='glitch_band' || (anim.glitchIntensity||0)>3;
+
+  ctx.save(); ctx.globalAlpha = kf.alpha;
+
+  if (useRGB) {
+    const gi = (anim.glitchIntensity||4) * 1.2;
+    ctx.save(); ctx.globalAlpha = kf.alpha*0.5; ctx.filter = buildFilter('blood_red_tint', 1);
+    ctx.translate(W/2+kf.x-gi+sx, H/2+kf.y+sy); ctx.rotate(kf.rotation*Math.PI/180); ctx.scale(kf.zoom,kf.zoom);
+    ctx.drawImage(img,-dw/2,-dh/2,dw,dh); ctx.restore();
+    ctx.save(); ctx.globalAlpha = kf.alpha*0.5; ctx.filter = buildFilter('cyan_tint', 1);
+    ctx.translate(W/2+kf.x+gi+sx, H/2+kf.y+sy); ctx.rotate(kf.rotation*Math.PI/180); ctx.scale(kf.zoom,kf.zoom);
+    ctx.drawImage(img,-dw/2,-dh/2,dw,dh); ctx.restore();
+    ctx.globalAlpha = kf.alpha * 0.8;
+  }
+
+  ctx.filter = filt;
+  ctx.translate(W/2+kf.x+sx, H/2+kf.y+sy);
+  ctx.rotate(kf.rotation*Math.PI/180); ctx.scale(kf.zoom,kf.zoom);
+  ctx.drawImage(img,-dw/2,-dh/2,dw,dh);
+  ctx.restore(); ctx.filter='none';
+
+  if (kf.fx==='speed_lines') fxSpeedLines(W,H,t);
+  if (kf.fx==='impact_flash'||kf.brightness>1.5) fxFlash(W,H,kf.brightness);
+  if (kf.fx==='scan_in'&&t<0.25) fxScanIn(W,H,t/0.25);
+  if (kf.fx==='particle_burst'||(anim.particleBurst&&t<0.6)) fxParticles(W,H,t);
+  if (kf.fx==='halftone_pop') fxHalftone(W,H,Math.min(t*4,1));
+  if (useRGB&&Math.random()>.55) fxGlitchBand(W,H);
+  if (anim.halftoneOverlay&&t<0.4) fxHalftone(W,H,t/0.4);
+  if (anim.scanlines) fxScanlines(W,H);
+  if (anim.vignette)  fxVignette(W,H,grade);
+  ctx.save(); ctx.strokeStyle='#000'; ctx.lineWidth=5; ctx.strokeRect(2,2,W-4,H-4); ctx.restore();
+}
+
+function buildFilter(g, b=1) {
+  switch(g){
+    case 'noir':         return `grayscale(1) contrast(1.3) brightness(${b})`;
+    case 'sepia_gold':   return `sepia(0.85) saturate(1.4) brightness(${b*1.05})`;
+    case 'midnight':     return `hue-rotate(210deg) saturate(1.6) brightness(${b*0.85})`;
+    case 'sakura':       return `hue-rotate(320deg) saturate(1.5) brightness(${b*1.05})`;
+    case 'forest':       return `hue-rotate(100deg) saturate(1.5) brightness(${b*0.95})`;
+    case 'cyberpunk':    return `hue-rotate(170deg) saturate(3) brightness(${b*1.1}) contrast(1.2)`;
+    case 'blood_red':    return `hue-rotate(-30deg) saturate(2.5) brightness(${b*0.85}) contrast(1.3)`;
+    case 'golden_hour':  return `sepia(0.4) saturate(1.8) hue-rotate(-15deg) brightness(${b*1.1})`;
+    case 'ice_cold':     return `hue-rotate(190deg) saturate(1.3) brightness(${b*1.15}) contrast(1.1)`;
+    case 'purple_haze':  return `hue-rotate(260deg) saturate(1.8) brightness(${b*0.9})`;
+    case 'warm':         return `hue-rotate(-15deg) saturate(1.3) brightness(${b})`;
+    case 'cold':         return `hue-rotate(190deg) saturate(1.2) brightness(${b*0.9})`;
+    case 'sepia':        return `sepia(1) brightness(${b})`;
+    case 'invert':       return `invert(1) brightness(${b})`;
+    case 'blood_red_tint': return 'hue-rotate(-30deg) saturate(5) brightness(1.3)';
+    case 'cyan_tint':      return 'hue-rotate(170deg) saturate(5) brightness(1.3)';
+    default:             return `brightness(${b})`;
+  }
+}
+
+function fxSpeedLines(W,H,t){
+  ctx.save(); ctx.globalAlpha=0.18+Math.sin(t*Math.PI)*0.08; ctx.strokeStyle='#fff';
+  const cx=W/2,cy=H/2,n=48;
+  for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2,inn=30+Math.random()*20,len=90+Math.random()*130;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*inn,cy+Math.sin(a)*inn);ctx.lineTo(cx+Math.cos(a)*(inn+len),cy+Math.sin(a)*(inn+len));ctx.lineWidth=1+Math.random()*2.5;ctx.stroke();}
+  ctx.restore();
+}
+function fxFlash(W,H,br){ctx.save();ctx.globalAlpha=Math.min(0.9,(br-1)*0.45);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.restore();}
+function fxScanIn(W,H,p){
+  const y=p*H;ctx.save();ctx.fillStyle='rgba(0,0,0,0.75)';ctx.fillRect(0,y,W,H-y);
+  const g=ctx.createLinearGradient(0,y-20,0,y+5);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(255,255,200,0.5)');ctx.fillStyle=g;ctx.fillRect(0,y-20,W,25);ctx.restore();
+}
+function fxParticles(W,H,t){
+  if(S.particles.length===0){for(let i=0;i<30;i++)S.particles.push({x:W/2+(Math.random()-.5)*80,y:H/2+(Math.random()-.5)*80,vx:(Math.random()-.5)*8,vy:-2-Math.random()*6,r:2+Math.random()*5,life:1,col:`hsl(${30+Math.random()*60},100%,${50+Math.random()*30}%)`});}
+  ctx.save();S.particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.2;p.life-=0.018;if(p.life<=0)return;ctx.globalAlpha=p.life*0.9;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});ctx.restore();
+}
+function fxHalftone(W,H,fade){
+  ctx.save();ctx.globalAlpha=Math.max(0,(1-fade)*0.5);ctx.fillStyle='rgba(0,0,0,0.7)';
+  const sp=14,r=4;for(let x=0;x<W;x+=sp)for(let y=0;y<H;y+=sp){const d=Math.hypot(x-W/2,y-H/2),rf=r*(1-d/(W*0.8));if(rf>0.5){ctx.beginPath();ctx.arc(x,y,rf,0,Math.PI*2);ctx.fill();}}ctx.restore();
+}
+function fxGlitchBand(W,H){
+  ctx.save();const y=Math.random()*H,bh=4+Math.random()*18;ctx.globalAlpha=0.35+Math.random()*0.3;
+  try{const id=ctx.getImageData(0,y,W,bh);ctx.putImageData(id,Math.random()>.5?5:-5,y);}catch(e){}
+  ctx.fillStyle=`rgba(${Math.random()>.5?'0,255,200':'255,0,100'},0.15)`;ctx.fillRect(0,y,W,bh);ctx.restore();
+}
+function fxScanlines(W,H){ctx.save();ctx.globalAlpha=0.13;for(let y=0;y<H;y+=4){ctx.fillStyle='#000';ctx.fillRect(0,y,W,2);}ctx.restore();}
+function fxVignette(W,H,grade){
+  ctx.save();
+  let ec='rgba(0,0,0,0.65)';
+  if(grade==='midnight')ec='rgba(0,0,40,0.78)';
+  else if(grade==='blood_red')ec='rgba(40,0,0,0.78)';
+  else if(grade==='cold'||grade==='horror_creep')ec='rgba(0,10,20,0.82)';
+  const g=ctx.createRadialGradient(W/2,H/2,H*0.28,W/2,H/2,H*0.82);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,ec);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();
+}
+
+function interpKF(kfs,t){
+  if(!kfs||!kfs.length)return{zoom:1,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''};
+  if(kfs.length===1)return{...kfs[0]};
+  let lo=kfs[0],hi=kfs[kfs.length-1];
+  for(let i=0;i<kfs.length-1;i++)if(t>=kfs[i].t&&t<=kfs[i+1].t){lo=kfs[i];hi=kfs[i+1];break;}
+  if(t<=lo.t)return{...lo};if(t>=hi.t)return{...hi};
+  const lt=(t-lo.t)/(hi.t-lo.t),e=eio(lt);
+  return{zoom:lerp(lo.zoom,hi.zoom,e),x:lerp(lo.x||0,hi.x||0,e),y:lerp(lo.y||0,hi.y||0,e),rotation:lerp(lo.rotation||0,hi.rotation||0,e),alpha:lerp(lo.alpha??1,hi.alpha??1,e),brightness:lerp(lo.brightness??1,hi.brightness??1,e),fx:lo.fx||''};
+}
+function lerp(a,b,t){return a+(b-a)*t;}
+function eio(t){return t<.5?2*t*t:-1+(4-2*t)*t;}
+
+// ── Controls ───────────────────────────────────────────────
+btnPlay.addEventListener('click',()=>{
+  S.isPlaying=!S.isPlaying;
+  btnPlay.textContent=S.isPlaying?'⏸ PAUSE':'▶ PLAY';
+  S.isPlaying?btnPlay.classList.add('active'):btnPlay.classList.remove('active');
+  if(S.isPlaying)S.lastTs=null;
+});
+btnPrev.addEventListener('click',()=>{S.currentPanel=Math.max(0,S.currentPanel-1);S.elapsedMs=0;S.particles=[];});
+btnNext.addEventListener('click',()=>{S.currentPanel=Math.min(S.animData.length-1,S.currentPanel+1);S.elapsedMs=0;S.particles=[];});
+slider.addEventListener('input',()=>{const a=S.animData[S.currentPanel];if(a){S.elapsedMs=(slider.value/100)*a.duration;S.lastTs=null;}});
+speedSelect.addEventListener('change',()=>{S.speed=parseFloat(speedSelect.value);});
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();btnPlay.click();}
+  if(e.code==='ArrowLeft')btnPrev.click();
+  if(e.code==='ArrowRight')btnNext.click();
+});
+</script>
+</body>
+</html>
