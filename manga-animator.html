@@ -259,6 +259,46 @@
             <span class="style-name">COMIC POP</span>
             <span class="style-desc">Bounce + halftone</span>
           </button>
+          <button class="style-btn" data-style="zoom_storm">
+            <div class="style-icon">🌀</div>
+            <span class="style-name">ZOOM STORM</span>
+            <span class="style-desc">Wild zoom oscillation</span>
+          </button>
+          <button class="style-btn" data-style="slow_burn">
+            <div class="style-icon">🕯️</div>
+            <span class="style-name">SLOW BURN</span>
+            <span class="style-desc">Tension creep</span>
+          </button>
+          <button class="style-btn" data-style="spiral_zone">
+            <div class="style-icon">🌪️</div>
+            <span class="style-name">SPIRAL ZONE</span>
+            <span class="style-desc">Rotation + zoom</span>
+          </button>
+          <button class="style-btn" data-style="neon_flash">
+            <div class="style-icon">⚡</div>
+            <span class="style-name">NEON FLASH</span>
+            <span class="style-desc">Rapid strobe bursts</span>
+          </button>
+          <button class="style-btn" data-style="ghost_drift">
+            <div class="style-icon">👻</div>
+            <span class="style-name">GHOST DRIFT</span>
+            <span class="style-desc">Ethereal fade float</span>
+          </button>
+          <button class="style-btn" data-style="thunder_strike">
+            <div class="style-icon">🌩️</div>
+            <span class="style-name">THUNDER STRIKE</span>
+            <span class="style-desc">Impact + particles</span>
+          </button>
+          <button class="style-btn" data-style="freeze_frame">
+            <div class="style-icon">🧊</div>
+            <span class="style-name">FREEZE FRAME</span>
+            <span class="style-desc">Scan + sudden lock</span>
+          </button>
+          <button class="style-btn" data-style="manga_panel">
+            <div class="style-icon">📖</div>
+            <span class="style-name">MANGA PANEL</span>
+            <span class="style-desc">Ink reveal + still</span>
+          </button>
         </div>
       </div>
 
@@ -313,6 +353,38 @@
             <div class="color-swatch" style="background:conic-gradient(red,yellow,green,cyan,blue,magenta,red)"></div>
             <div class="color-name">✨ AI PICKS</div>
           </button>
+          <button class="color-btn" data-color="acid_lime">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#ccff00,#004d00)"></div>
+            <div class="color-name">ACID LIME</div>
+          </button>
+          <button class="color-btn" data-color="sunset_burn">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#ff9a00,#c0392b)"></div>
+            <div class="color-name">SUNSET BURN</div>
+          </button>
+          <button class="color-btn" data-color="void_black">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#111,#000)"></div>
+            <div class="color-name">VOID BLACK</div>
+          </button>
+          <button class="color-btn" data-color="rose_gold">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#f9c5d1,#b5451b)"></div>
+            <div class="color-name">ROSE GOLD</div>
+          </button>
+          <button class="color-btn" data-color="aqua_deep">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#00f5ff,#003366)"></div>
+            <div class="color-name">AQUA DEEP</div>
+          </button>
+          <button class="color-btn" data-color="toxic_green">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#00ff41,#0a1a0a)"></div>
+            <div class="color-name">TOXIC GREEN</div>
+          </button>
+          <button class="color-btn" data-color="amber_dust">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#ffbf47,#6b3a00)"></div>
+            <div class="color-name">AMBER DUST</div>
+          </button>
+          <button class="color-btn" data-color="chrome">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#e8e8e8,#555,#e8e8e8)"></div>
+            <div class="color-name">CHROME</div>
+          </button>
         </div>
       </div>
 
@@ -350,6 +422,14 @@
         <button class="live-btn" data-live="golden_hour">GOLD</button>
         <button class="live-btn" data-live="purple_haze">PURPLE</button>
         <button class="live-btn" data-live="ice_cold">ICE</button>
+        <button class="live-btn" data-live="acid_lime">LIME</button>
+        <button class="live-btn" data-live="sunset_burn">SUNSET</button>
+        <button class="live-btn" data-live="void_black">VOID</button>
+        <button class="live-btn" data-live="rose_gold">ROSE</button>
+        <button class="live-btn" data-live="aqua_deep">AQUA</button>
+        <button class="live-btn" data-live="toxic_green">TOXIC</button>
+        <button class="live-btn" data-live="amber_dust">AMBER</button>
+        <button class="live-btn" data-live="chrome">CHROME</button>
       </div>
       <div class="player-controls">
         <button class="ctrl-btn" id="btn-prev">◀ PREV</button>
@@ -481,6 +561,14 @@ const STYLE_GUIDE = {
   vhs_retro:    'VHS RETRO style: slightly unstable scan line reveal (fx: scan_in), occasional glitch band, warm slight oversaturation. 80s anime OVA feel.',
   horror_creep: 'HORROR CREEP style: extremely slow creeping zoom (0.9 to 1.25 over full duration), brightness dims to 0.5, subtle rotation builds dread.',
   comic_pop:    'COMIC POP style: bouncy scale pop-in from 0.4x to 1.25x then settle, halftone reveal on entry (fx: halftone_pop), bright flash. Classic comic feel.',
+  zoom_storm:   'ZOOM STORM style: wild oscillating zoom from 1.6x down to 0.85x and back, with speed lines throughout. Use brightness spikes. Chaotic energy.',
+  slow_burn:    'SLOW BURN style: near-imperceptible creeping zoom 0.95 to 1.35 over the full duration, brightness fades slowly from 1.1 to 0.7, no fx effects. Dread and tension.',
+  spiral_zone:  'SPIRAL ZONE style: combine continuous slow rotation (-3 to +3 degrees) with a zoom pulse from 1.1 to 1.5. Use speed_lines at peak. Hypnotic disorientation.',
+  neon_flash:   'NEON FLASH style: alternating brightness spikes (2.0, 0.7, 1.8, 0.6) with rapid rgb_split moments. Cyberpunk strobe energy. Keep zoom near 1.0.',
+  ghost_drift:  'GHOST DRIFT style: alpha starts at 0.3 and gently oscillates to 0.9, slow lateral drift (x: -30 to 30), very soft zoom 1.0 to 1.08. Ethereal and haunting.',
+  thunder_strike:'THUNDER STRIKE style: explosive impact_flash at t=0, massive zoom drop from 1.8 to 1.0, particle_burst, heavy shake on entry, speed_lines. Like a lightning bolt.',
+  freeze_frame: 'FREEZE FRAME style: scan_in reveal over first 20%, then instantly locks completely still (same keyframe repeated) with slight vignette. Dramatic pause effect.',
+  manga_panel:  'MANGA PANEL style: halftone_pop entry from bottom-up (scan_in + halftone_pop), settles to static with subtle breathe-zoom (1.0 to 1.03). Classic manga page turn feel.',
 };
 
 async function analyzePanel(panel) {
@@ -503,7 +591,7 @@ Analyze this manga panel and return ONLY valid JSON (no markdown fences):
   "keyframes": [
     {"t":0.0,"zoom":1.0,"x":0,"y":0,"rotation":0,"alpha":1,"brightness":1,"fx":""}
   ],
-  "colorShift": "none|sepia|cold|warm|invert|cyberpunk|sakura|noir",
+  "colorShift": "none|sepia|cold|warm|invert|cyberpunk|sakura|noir|acid_lime|sunset_burn|void_black|rose_gold|aqua_deep|toxic_green|amber_dust|chrome",
   "vignette": true,
   "scanlines": false,
   "glitchIntensity": 0,
@@ -540,6 +628,13 @@ Provide 5-8 keyframes for cinematic dynamic animation.`;
   if (S.selectedStyle === 'vhs_retro') spec.scanlines = true;
   if (S.selectedStyle === 'comic_pop') spec.halftoneOverlay = true;
   if (S.selectedStyle === 'horror_creep') { spec.vignette = true; }
+  if (S.selectedStyle === 'neon_flash') { spec.scanlines = true; spec.glitchIntensity = Math.max(spec.glitchIntensity||0, 4); }
+  if (S.selectedStyle === 'zoom_storm') { spec.vignette = true; }
+  if (S.selectedStyle === 'thunder_strike') { spec.particleBurst = true; spec.vignette = true; }
+  if (S.selectedStyle === 'manga_panel') { spec.halftoneOverlay = true; }
+  if (S.selectedStyle === 'freeze_frame') { spec.vignette = true; }
+  if (S.selectedStyle === 'ghost_drift') { spec.vignette = true; }
+  if (S.selectedStyle === 'spiral_zone') { spec.vignette = true; }
 
   spec.panelId = panel.id; spec.dataUrl = panel.dataUrl;
   spec.styleName = spec.styleName || S.selectedStyle.replace(/_/g,' ').toUpperCase();
@@ -556,6 +651,14 @@ function fallback(style) {
     horror_creep: {label:'DREAD',styleName:'HORROR CREEP',duration:6000,colorShift:'cold',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:0.9,x:0,y:0,rotation:0,alpha:0,brightness:0.6,fx:''},{t:0.1,zoom:0.95,x:0,y:0,rotation:0,alpha:1,brightness:0.7,fx:''},{t:0.5,zoom:1.05,x:-5,y:-5,rotation:0.3,alpha:1,brightness:0.65,fx:''},{t:0.85,zoom:1.15,x:-10,y:-10,rotation:0.5,alpha:1,brightness:0.55,fx:'shake'},{t:1,zoom:1.22,x:0,y:0,rotation:0,alpha:1,brightness:0.5,fx:''}]},
     comic_pop:    {label:'POW!',styleName:'COMIC POP',duration:2800,colorShift:'none',vignette:false,scanlines:false,glitchIntensity:0,particleBurst:true,halftoneOverlay:true, keyframes:[{t:0,zoom:0.5,x:0,y:0,rotation:-5,alpha:0,brightness:2,fx:'impact_flash'},{t:0.12,zoom:1.25,x:0,y:0,rotation:3,alpha:1,brightness:1.3,fx:'halftone_pop'},{t:0.25,zoom:1.05,x:0,y:0,rotation:-1,alpha:1,brightness:1,fx:''},{t:0.6,zoom:1.0,x:5,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
     ai_auto:      {label:'SCENE',styleName:'AI AUTO',duration:3500,colorShift:'none',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.3,x:0,y:0,rotation:0,alpha:0,brightness:1.5,fx:'impact_flash'},{t:0.12,zoom:1.2,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:'speed_lines'},{t:0.4,zoom:1.1,x:-15,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:0.7,zoom:1.05,x:0,y:5,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+    zoom_storm:   {label:'STORM!',styleName:'ZOOM STORM',duration:3000,colorShift:'none',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.6,x:0,y:0,rotation:0,alpha:0,brightness:2,fx:'impact_flash'},{t:0.15,zoom:0.85,x:10,y:0,rotation:0,alpha:1,brightness:1,fx:'speed_lines'},{t:0.35,zoom:1.5,x:-10,y:0,rotation:0,alpha:1,brightness:1.3,fx:'speed_lines'},{t:0.6,zoom:0.9,x:5,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:0.8,zoom:1.3,x:0,y:0,rotation:0,alpha:1,brightness:1.1,fx:'speed_lines'},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+    slow_burn:    {label:'TENSION',styleName:'SLOW BURN',duration:6500,colorShift:'cold',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:0.95,x:0,y:0,rotation:0,alpha:0.8,brightness:1.1,fx:''},{t:0.3,zoom:1.05,x:-5,y:0,rotation:0,alpha:1,brightness:0.95,fx:''},{t:0.6,zoom:1.15,x:-10,y:-5,rotation:0,alpha:1,brightness:0.8,fx:''},{t:0.85,zoom:1.25,x:-15,y:-8,rotation:0,alpha:1,brightness:0.7,fx:''},{t:1,zoom:1.35,x:0,y:0,rotation:0,alpha:1,brightness:0.65,fx:''}]},
+    spiral_zone:  {label:'SPIRAL',styleName:'SPIRAL ZONE',duration:4000,colorShift:'purple_haze',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.1,x:0,y:0,rotation:-3,alpha:0,brightness:1.2,fx:''},{t:0.2,zoom:1.2,x:0,y:0,rotation:-1.5,alpha:1,brightness:1,fx:''},{t:0.4,zoom:1.4,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:'speed_lines'},{t:0.6,zoom:1.3,x:0,y:0,rotation:1.5,alpha:1,brightness:1,fx:''},{t:0.8,zoom:1.15,x:0,y:0,rotation:2.5,alpha:1,brightness:1,fx:''},{t:1,zoom:1.1,x:0,y:0,rotation:3,alpha:1,brightness:1,fx:''}]},
+    neon_flash:   {label:'STROBE',styleName:'NEON FLASH',duration:2500,colorShift:'cyberpunk',vignette:false,scanlines:true,glitchIntensity:4,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.0,x:0,y:0,rotation:0,alpha:0,brightness:2,fx:'rgb_split'},{t:0.1,zoom:1.02,x:0,y:0,rotation:0,alpha:1,brightness:0.7,fx:'glitch_band'},{t:0.25,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1.9,fx:'rgb_split'},{t:0.45,zoom:1.03,x:0,y:0,rotation:0,alpha:1,brightness:0.6,fx:'glitch_band'},{t:0.7,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1.6,fx:'rgb_split'},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+    ghost_drift:  {label:'SPIRIT',styleName:'GHOST DRIFT',duration:5500,colorShift:'ice_cold',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.0,x:-30,y:0,rotation:0,alpha:0.3,brightness:1.1,fx:''},{t:0.25,zoom:1.04,x:-15,y:-5,rotation:0,alpha:0.7,brightness:1,fx:''},{t:0.5,zoom:1.08,x:0,y:-10,rotation:0,alpha:0.9,brightness:1,fx:''},{t:0.75,zoom:1.04,x:15,y:-5,rotation:0,alpha:0.7,brightness:1,fx:''},{t:1,zoom:1.0,x:30,y:0,rotation:0,alpha:0.35,brightness:0.9,fx:''}]},
+    thunder_strike:{label:'STRIKE!',styleName:'THUNDER STRIKE',duration:2800,colorShift:'none',vignette:true,scanlines:false,glitchIntensity:2,particleBurst:true,halftoneOverlay:false, keyframes:[{t:0,zoom:1.8,x:0,y:0,rotation:0,alpha:0,brightness:2,fx:'impact_flash'},{t:0.06,zoom:1.4,x:0,y:0,rotation:0,alpha:1,brightness:1.8,fx:'shake'},{t:0.15,zoom:1.2,x:0,y:0,rotation:0,alpha:1,brightness:1.2,fx:'particle_burst'},{t:0.3,zoom:1.1,x:-10,y:0,rotation:0,alpha:1,brightness:1,fx:'speed_lines'},{t:0.6,zoom:1.05,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+    freeze_frame: {label:'FREEZE',styleName:'FREEZE FRAME',duration:4000,colorShift:'noir',vignette:true,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:false, keyframes:[{t:0,zoom:1.0,x:0,y:0,rotation:0,alpha:0,brightness:1.5,fx:'scan_in'},{t:0.2,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:0.22,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1.4,fx:'impact_flash'},{t:0.25,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
+    manga_panel:  {label:'PANEL',styleName:'MANGA PANEL',duration:3800,colorShift:'none',vignette:false,scanlines:false,glitchIntensity:0,particleBurst:false,halftoneOverlay:true, keyframes:[{t:0,zoom:1.0,x:0,y:0,rotation:0,alpha:0,brightness:1.3,fx:'scan_in'},{t:0.18,zoom:1.0,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:'halftone_pop'},{t:0.35,zoom:1.01,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:0.65,zoom:1.03,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''},{t:1,zoom:1.01,x:0,y:0,rotation:0,alpha:1,brightness:1,fx:''}]},
   };
   return P[style] || P.ai_auto;
 }
@@ -665,6 +768,14 @@ function buildFilter(g, b=1) {
     case 'invert':       return `invert(1) brightness(${b})`;
     case 'blood_red_tint': return 'hue-rotate(-30deg) saturate(5) brightness(1.3)';
     case 'cyan_tint':      return 'hue-rotate(170deg) saturate(5) brightness(1.3)';
+    case 'acid_lime':      return `hue-rotate(80deg) saturate(3) brightness(${b*1.1}) contrast(1.2)`;
+    case 'sunset_burn':    return `hue-rotate(-25deg) saturate(2.2) brightness(${b*1.05}) contrast(1.15)`;
+    case 'void_black':     return `grayscale(1) brightness(${b*0.35}) contrast(2)`;
+    case 'rose_gold':      return `hue-rotate(340deg) saturate(1.6) sepia(0.3) brightness(${b*1.1})`;
+    case 'aqua_deep':      return `hue-rotate(185deg) saturate(2.5) brightness(${b*0.9}) contrast(1.2)`;
+    case 'toxic_green':    return `hue-rotate(95deg) saturate(4) brightness(${b*1.05}) contrast(1.3)`;
+    case 'amber_dust':     return `sepia(0.6) hue-rotate(-15deg) saturate(2) brightness(${b*1.1})`;
+    case 'chrome':         return `grayscale(0.8) contrast(1.4) brightness(${b*1.1}) saturate(0.4)`;
     default:             return `brightness(${b})`;
   }
 }
@@ -700,6 +811,11 @@ function fxVignette(W,H,grade){
   if(grade==='midnight')ec='rgba(0,0,40,0.78)';
   else if(grade==='blood_red')ec='rgba(40,0,0,0.78)';
   else if(grade==='cold'||grade==='horror_creep')ec='rgba(0,10,20,0.82)';
+  else if(grade==='acid_lime'||grade==='toxic_green')ec='rgba(0,30,0,0.75)';
+  else if(grade==='sunset_burn')ec='rgba(50,10,0,0.78)';
+  else if(grade==='void_black')ec='rgba(0,0,0,0.92)';
+  else if(grade==='aqua_deep')ec='rgba(0,20,40,0.80)';
+  else if(grade==='purple_haze'||grade==='rose_gold')ec='rgba(30,0,30,0.75)';
   const g=ctx.createRadialGradient(W/2,H/2,H*0.28,W/2,H/2,H*0.82);
   g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,ec);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();
 }
